@@ -1,8 +1,8 @@
 """Module for small helper functions without a home"""
 
-__all__ = ['big_pi', 'Funkydict', 'md5sum', 'product', 'repeatedly_apply', 'merge_ranges']
+__all__ = ['big_pi', 'fastreverse_deque', 'Funkydict', 'md5sum', 'product', 'repeatedly_apply', 'merge_ranges']
 
-from collections import UserDict
+from collections import deque, UserDict
 from functools import reduce
 from hashlib import md5
 from operator import mul
@@ -46,6 +46,56 @@ def repeatedly_apply(fn, iv, times, *args, **kwargs):
     for _ in range(times):
         val = fn(val, *args, **kwargs)
     return val
+
+class fastreverse_deque:
+    """deque-like object that uses a flag to swap left/right append/pop operations
+    instead of reordering the values in memory. Only some operations are implemented.
+    """
+
+    def __init__(self, iterable=[]):
+        self._rev_flag = False
+        self._data = deque(iterable)
+
+    def reverse(self):
+        self._rev_flag = not self._rev_flag
+
+    def __bool__(self):
+        return bool(self._data)
+
+    def __len__(self):
+        return len(self._data)
+
+    def __getitem__(self, idx):
+        if self._rev_flag:
+            return self._data[-idx-1]
+        return self._data[idx]
+
+    def __repr__(self):
+        return repr(self._data)
+
+    def append(self, value):
+        if self._rev_flag:
+            self._data.appendleft(value)
+        self._data.append(value)
+
+    def appendleft(self, value):
+        if self._rev_flag:
+            self._data.append(value)
+        self._data.appendleft(value)
+
+    def clear(self):
+        self._data.clear()
+        self._rev_flag = False
+
+    def pop(self):
+        if self._rev_flag:
+            return self._data.popleft()
+        return self._data.pop()
+
+    def popleft(self):
+        if self._rev_flag:
+            return self._data.pop()
+        return self._data.popleft()
 
 def merge_ranges(ranges):
     """Merge a set or list of ranges so that there are no entries covered by more than one range"""

@@ -1,3 +1,6 @@
 [submodule "data"]
 	path = data
 	url = https://mmdoogie@github.com/mmdoogie/AdventOfCode_Inputs
+[submodule "mrm"]
+	path = mrm
+	url = https://mmdoogie@github.com/mmdoogie/mrm

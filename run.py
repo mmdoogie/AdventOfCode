@@ -91,10 +91,10 @@ def main():
     if args.d is None:
         args.d = datetime.utcnow().day
 
-    if args.y >= 15 and args.y <= 25:
+    if args.y >= 15 and args.y <= 26:
         args.y += 2000
 
-    included_years = list(range(2015, 2026))
+    included_years = list(range(2015, 2027))
     if args.y not in included_years:
         print('Year must be in', included_years)
         sys.exit(1)

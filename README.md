@@ -4,6 +4,7 @@ My Advent of Code solutions, all it one place, with a runner framework, for fun 
 
 ### Completion Status
 
+    [2026] In Progress!
     [2025] 24* (AoC++)
     [2024] 50* (AoC++)
     [2023] 50* (AoC++)
@@ -20,6 +21,7 @@ My Advent of Code solutions, all it one place, with a runner framework, for fun 
 
 ### Code Runtimes & Completion Reports
 
+[[2026]](aoc_2026/README.md)
 [[2025]](aoc_2025/README.md)
 [[2024]](aoc_2024/README.md)
 

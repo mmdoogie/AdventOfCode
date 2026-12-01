@@ -74,8 +74,8 @@ def main():
     if args.y >= 15 and args.y <= 25:
         args.y += 2000
 
-    if args.y != 2025:
-        print('Year must be 2025')
+    if args.y != 2026:
+        print('Year must be 2026')
         sys.exit(1)
 
     if args.d < 1 or args.d > 12:

@@ -1,3 +1,4 @@
+from collections import defaultdict
 from functools import partial, reduce
 from itertools import product
 import re
@@ -46,25 +47,32 @@ def part2(output=False):
     btns = parse()
 
     def apply_with_limit(fn, x):
-        return min(fn(x), 9999)
+        v = fn(x)
+        return v if v <= 9999 else x
 
-    fns = [partial(apply_with_limit, fn_for_btn(b)) for b in btns]
+    fns = {partial(apply_with_limit, fn_for_btn(b)): b for b in btns}
 
-    reachable = set([0])
-    next_gen = True
+    reachable = {0: []}
+    ways = defaultdict(int)
+    next_gen = {0: []}
     while next_gen:
-        next_gen = {f(x) for f in fns for x in reachable}
-        pre_size = len(next_gen)
-
-        next_gen -= reachable
-        reachable |= next_gen
-        post_size = len(next_gen)
-
+        next_gen.clear()
+        for at, at_path in reachable.items():
+            for fn in fns:
+                res = fn(at)
+                ways[res] += 1
+                if res in reachable or res in next_gen:
+                    continue
+                next_gen[res] = at_path + [fns[fn]]
+        reachable.update(next_gen)
         if output:
-            print(f'Wave added {post_size:4} ({pre_size:4} dups)')
+            print(f'Wave reached {len(next_gen)}')
 
     if output:
+        val, seq = max(reachable.items(), key=lambda x: len(x[1]))
+        print('Longest seq:', ' '.join(seq), '==', val)
         print(f'Total reachable numbers: {len(reachable)}')
+        print(f'Total valid sequences: {sum(ways.values())}')
 
     return sum(reachable)
 

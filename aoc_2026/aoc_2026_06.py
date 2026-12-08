@@ -88,10 +88,11 @@ def part2(output=False):
                     coords[r] = pt.point_add((0, 1), adj[0])
                 remove.add(r)
         remain -= remove
-        print(len(remain))
+        if output:
+            print(f'Nodes remaining unplaced: {len(remain)}')
 
     if output:
-        print('\nTarget KPs:', FIXED)
+        print('Got required nodes!\n\nTarget KPs:', FIXED)
 
     coords_used = [coords[1], coords[2], coords[3], coords[2026]]
     for rot in range(4):
